@@ -1,0 +1,61 @@
+## These settings were developed for sites managed by CloudPanel, adjusts may be necessary to make them work in other environments
+
+On WordPress installations, block full access to _xmlrpc.php_:
+
+```
+  ### BEGIN Block xmlrpc.php access completely
+  location = /xmlrpc.php {
+    deny all;
+    return 403;
+  }
+  ### END Block xmlrpc.php access completely
+```
+
+In installations where _/.well-known_ may undergo unsolicited changes, save the files in _/.persistent/.well-known_ and search for the files in the folder:
+
+```
+  location ~ /.well-known {
+    auth_basic off;
+    allow all;
+    ### BEGIN fixing .well-known deletion
+    try_files $uri $uri/ /.persistent$uri =404;
+    ### END fixing .well-known deletion
+  }
+```
+
+In installations where _/.well-known_ may undergo unsolicited changes and nginx serves as a reverse proxy, save the files in _/.persistent/.well-known_ and search for the files in the folder:
+
+```
+  location ^~ /.well-known {
+    auth_basic off;
+    allow all;
+    ### BEGIN fixing .well-known deletion
+    try_files $uri $uri/ /.persistent$uri @reverse_proxy;
+    # try_files $uri @reverse_proxy; #old record
+    ### END fixing .well-known deletion
+  }
+```
+
+In files where CORS is required and considering the correction where _/.well-known_ may undergo unsolicited changes, save the files in _/.persistent/.well-known_ and configure the CORS action:
+
+```
+  ### BEGIN Enabling Nostr domain validation and Lightning Address
+  location ~.well-known/(nostr.json|lnurlp/*) {
+    ### BEGIN fixing .well-known deletion
+    try_files $uri $uri/ /.persistent$uri =404;
+    ### END fixing .well-known deletion
+    add_header Content-Type application/json;
+    add_header Access-Control-Allow-Origin *;
+  }
+  ### END Enabling Nostr domain validation and Lightning Address
+```
+
+In YOURLS installations, where it is necessary to change the _index.php_ search to _yourls-loader.php_, change the entry:
+
+```
+  ### BEGIN custom entry for YOURLS
+  try_files $uri $uri/ /yourls-loader.php$is_args$args;
+  # try_files $uri $uri/ /index.php?$args; #old record
+  ###  END custom entry for YOURLS
+  index index.php index.html;
+```
