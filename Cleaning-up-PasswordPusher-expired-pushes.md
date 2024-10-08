@@ -1,6 +1,6 @@
 PasswordPusher do not clean up automatically their pushes after expiration.
 
-To solve it, run periodically:
+To solve it, run periodically (as root or add sudo on `docker` commands):
 
 1. Find the container ID running `docker ps`
 2. Run `docker exec -it <ContainerID> sh` to enter container's shell
