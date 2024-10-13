@@ -59,3 +59,16 @@ In YOURLS installations, where it is necessary to change the _index.php_ search 
   ###  END custom entry for YOURLS
   index index.php index.html;
 ```
+
+In any installation, you can improve security adding headers on your installation. On this case, it adds HSTS, refuses some permissions like microphone, camera, and add content policy to strict scripts, styles, fonts, frames, objects:
+
+```
+  location / {
+    {{varnish_proxy_pass}}
+    ### BEGIN adding security header lines
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload";
+    add_header Permissions-Policy "geolocation=(), microphone=(), accelerometer=(), camera=(), gyroscope=(), magnetometer=()";
+    add_header Content-Security-Policy "script-src 'unsafe-inline' 'unsafe-eval'; script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com/ https://www.google.com/ https://www.gstatic.com/; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com/; frame-src https://www.google.com/; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests;";
+    ### END adding security header lines
+    proxy_set_header Host $host;
+```
