@@ -64,12 +64,11 @@ In any installation, you can improve security adding headers on your installatio
 
 ```
   location / {
-    {{varnish_proxy_pass}}
     ### BEGIN adding security header lines
-    add_header X-Content-Type-Options "nosniff";
+    add_header X-Content-Type-Options "nosniff" always;
     add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload";
     add_header Permissions-Policy "geolocation=(), microphone=(), accelerometer=(), camera=(), gyroscope=(), magnetometer=()";
     add_header Content-Security-Policy "script-src 'unsafe-inline' 'unsafe-eval'; script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com/ https://www.google.com/ https://www.gstatic.com/; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com/; frame-src https://www.google.com/ https://*.substack.com/; frame-ancestors 'self'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests;";
     ### END adding security header lines
-    proxy_set_header Host $host;
+    {{varnish_proxy_pass}}
 ```
