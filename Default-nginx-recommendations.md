@@ -60,7 +60,7 @@ In YOURLS installations, where it is necessary to change the _index.php_ search 
   index index.php index.html;
 ```
 
-In any installation, you can improve security adding headers on your installation. On this case, it adds HSTS, refuses some permissions like microphone, camera, and add content policy to strict scripts, styles, fonts, frames, objects:
+In any installation, you can improve security adding headers on your installation. On this case, it adds HSTS, refuses some permissions like microphone, camera, and add content policy to strict scripts, styles, fonts, frames, objects. You can place these just after the http to https rewrite:
 
 ```
   ### BEGIN adding security header lines
@@ -69,4 +69,14 @@ In any installation, you can improve security adding headers on your installatio
   add_header Permissions-Policy "geolocation=(), microphone=(), accelerometer=(), camera=(), gyroscope=(), magnetometer=()";
   add_header Content-Security-Policy "script-src 'unsafe-inline' 'unsafe-eval'; script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com/ https://www.google.com/ https://www.gstatic.com/ https://www.youtube.com/ https://kit.fontawesome.com/ https://googleads.g.doubleclick.net/ https://www.google-analytics.com/; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com/; frame-src https://www.google.com/ https://*.substack.com/ https://www.youtube.com/ https://open.spotify.com/ https://td.doubleclick.net/ https://www.googletagmanager.com/; worker-src blob:; frame-ancestors 'self'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests;";
   ### END adding security header lines
+```
+
+You can make a static website server on nginx to act as forwarder without loosing /.well-know functionality. Just add it after .well-know rules:
+
+```
+  ### BEGIN Redirect all requests
+  location / {
+    return 301 https://ivancarlos.com.br/links/;
+  }
+  ### END Redirect all requests
 ```
