@@ -63,12 +63,10 @@ In YOURLS installations, where it is necessary to change the _index.php_ search 
 In any installation, you can improve security adding headers on your installation. On this case, it adds HSTS, refuses some permissions like microphone, camera, and add content policy to strict scripts, styles, fonts, frames, objects:
 
 ```
-  location / {
-    ### BEGIN adding security header lines
-    add_header X-Content-Type-Options "nosniff" always;
-    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload";
-    add_header Permissions-Policy "geolocation=(), microphone=(), accelerometer=(), camera=(), gyroscope=(), magnetometer=()";
-    add_header Content-Security-Policy "script-src 'unsafe-inline' 'unsafe-eval'; script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com/ https://www.google.com/ https://www.gstatic.com/; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com/; frame-src https://www.google.com/ https://*.substack.com/; frame-ancestors 'self'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests;";
-    ### END adding security header lines
-    {{varnish_proxy_pass}}
+  ### BEGIN adding security header lines
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload";
+  add_header Permissions-Policy "geolocation=(), microphone=(), accelerometer=(), camera=(), gyroscope=(), magnetometer=()";
+  add_header Content-Security-Policy "script-src 'unsafe-inline' 'unsafe-eval'; script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com/ https://www.google.com/ https://www.gstatic.com/ https://www.youtube.com/  https://kit.fontawesome.com/ https://googleads.g.doubleclick.net/; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com/; frame-src https://www.google.com/ https://*.substack.com/ https://www.youtube.com/ https://open.spotify.com/ https://td.doubleclick.net/ https://www.googletagmanager.com/; worker-src blob:; frame-ancestors 'self'; object-src 'none'; base-uri 'none'; upgrade-insecure-requests;";
+  ### END adding security header lines
 ```
