@@ -60,10 +60,11 @@ In YOURLS installations, where it is necessary to change the _index.php_ search 
   index index.php index.html;
 ```
 
-In any installation, you can improve security adding headers on your installation. On this case, it adds HSTS, refuses some permissions like microphone, camera, and add content policy to strict scripts, styles, fonts, frames, objects. You can place these just after the http to https rewrite:
+In any installation, you can improve security adding headers on your installation. On this case, it adds HSTS, refuses some permissions like microphone, camera, and add content policy to strict scripts, styles, fonts, frames, objects. You can place these just after the http to https rewrite and need to be present on each `server {}` section:
 
 ```
   ### BEGIN adding security header lines
+  add_header Referrer-Policy "same-origin" always;
   add_header X-Content-Type-Options "nosniff" always;
   add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload";
   add_header Permissions-Policy "geolocation=(), microphone=(), accelerometer=(), camera=(), gyroscope=(), magnetometer=()";
