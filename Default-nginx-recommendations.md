@@ -77,8 +77,7 @@ In any installation with long time caching, you can reduce these caching as sugg
 ```
     ### BEGIN ajust hard cache
     # expires max;
-    expires 6h;
-    add_header Cache-Control "public, no-transform";
+    add_header Cache-Control "max-age=21600, public, no-transform";
     ### END ajust hard cache
 ```
 
